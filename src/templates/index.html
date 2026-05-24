@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Telemetria P4 - Trabalho 3</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Trabalho 3</p>
+        <h1>Telemetria P4 em tempo real</h1>
+      </div>
+      <div id="status" class="status">Conectando...</div>
+    </header>
+
+    <main>
+      <section class="summary">
+        <h2>Ultimos valores por switch</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Switch</th>
+                <th>Janela</th>
+                <th>Horario</th>
+                <th>Pacotes</th>
+                <th>Bytes</th>
+                <th>TTL minimo</th>
+                <th>UDP</th>
+                <th>Tam. medio</th>
+              </tr>
+            </thead>
+            <tbody id="latest-table">
+              <tr>
+                <td colspan="8" class="empty">Aguardando telemetria...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="charts" aria-label="Graficos de historico temporal">
+        <article>
+          <h2>Pacotes por janela</h2>
+          <canvas id="packetChart"></canvas>
+        </article>
+        <article>
+          <h2>Bytes por janela</h2>
+          <canvas id="byteChart"></canvas>
+        </article>
+        <article>
+          <h2>TTL minimo</h2>
+          <canvas id="ttlChart"></canvas>
+        </article>
+        <article>
+          <h2>Pacotes UDP por janela</h2>
+          <canvas id="udpChart"></canvas>
+        </article>
+        <article class="wide">
+          <h2>Tamanho medio de pacote</h2>
+          <canvas id="avgChart"></canvas>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
