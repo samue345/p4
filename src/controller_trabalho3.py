@@ -133,7 +133,16 @@ def raw_ethernet_listener(iface: str) -> None:
         except Exception:
             logging.exception("erro ao processar quadro Ethernet")
 
-    sniff(iface=iface, prn=handle_packet, store=False)
+    try:
+        sniff(iface=iface, prn=handle_packet, store=False)
+    except PermissionError:
+        logging.error(
+            "sem permissao para capturar em %s. Execute com sudo ou conceda CAP_NET_RAW/CAP_NET_ADMIN "
+            "ao Python usado no ambiente virtual.",
+            iface,
+        )
+    except OSError as exc:
+        logging.error("nao foi possivel capturar em %s: %s", iface, exc)
 
 
 def history_snapshot() -> Dict[str, List[Dict[str, Any]]]:

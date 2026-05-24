@@ -39,17 +39,21 @@ No host coletor `h3` dentro do Mininet, execute:
 python3 controller_trabalho3.py --host 0.0.0.0 --web-port 8080 --udp-port 5000 --raw-iface eth0
 ```
 
-Se executar fora do namespace do host e a interface se chamar `h3-eth0`, use:
+Como o modo `--raw-iface` captura quadros Ethernet diretamente, ele precisa de permissao de socket raw. Se aparecer `PermissionError: Operation not permitted`, rode com `sudo` usando o Python do ambiente virtual:
 
 ```bash
-sudo python3 controller_trabalho3.py --host 0.0.0.0 --web-port 8080 --raw-iface h3-eth0
+sudo /home/p4/src/p4dev-python-venv/bin/python3 controller_trabalho3.py --host 0.0.0.0 --web-port 8080 --udp-port 5000 --raw-iface eth0
 ```
+
+Se executar fora do namespace do host e a interface se chamar `h3-eth0`, troque `eth0` por `h3-eth0`.
 
 Acesse a interface em:
 
 ```text
 http://localhost:8080
 ```
+
+Em uma VM VirtualBox, se o navegador estiver no sistema hospedeiro, acesse pelo IP exibido pelo Flask, por exemplo `http://10.0.2.15:8080`, e garanta que a rede da VM permita conexao do hospedeiro para a porta 8080.
 
 ## Gerar trafego para demonstracao
 
