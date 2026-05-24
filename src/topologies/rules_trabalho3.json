@@ -1,7 +1,7 @@
 {
   "target": "bmv2",
-  "p4info": "build/telemetria_trabalho2.p4.p4info.txt",
-  "bmv2_json": "build/telemetria_trabalho2.json",
+  "p4info": "build/telemetria_trabalho3.p4.p4info.txt",
+  "bmv2_json": "build/telemetria_trabalho3.json",
   "table_entries": [
     {
       "table": "MyIngress.ipv4_lpm",

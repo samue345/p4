@@ -1,6 +1,6 @@
 # Trabalho 3 - Controlador e visualizacao de telemetria P4
 
-Este Trabalho 3 complementa o Trabalho 2 existente no repositorio. O programa P4 `telemetria_trabalho2.p4`, a topologia `topologies/topo_trabalho2.json`, as regras `topologies/rules_trabalho2.json` e a sessao de clone em `mirror_trabalho2.txt` foram reaproveitados.
+Este Trabalho 3 complementa o Trabalho 2 existente no repositorio. O programa P4 `telemetria_trabalho3.p4`, a topologia `topologies/topo_trabalho3.json`, as regras `topologies/rules_trabalho3.json` e a sessao de clone em `mirror_trabalho3.txt` foram reaproveitados.
 
 ## Dependencias
 
@@ -27,7 +27,7 @@ make clean
 make run
 ```
 
-A topologia padrao em `src/Makefile` ja aponta para `topologies/topo_trabalho2.json`. O alvo `make run` abre o prompt `mininet>` para a demonstracao em tempo real. Para executar o teste automatico antigo baseado em `test.json`, use:
+A topologia padrao em `src/Makefile` ja aponta para `topologies/topo_trabalho3.json`. O alvo `make run` abre o prompt `mininet>` para a demonstracao em tempo real. Para executar o teste automatico antigo baseado em `test.json`, use:
 
 ```bash
 make run-test

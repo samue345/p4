@@ -27,8 +27,8 @@
   },
   "switches": {
     "s1": {
-      "cli_input": "mirror_trabalho2.txt",
-      "runtime_json": "topologies/rules_trabalho2.json"
+      "cli_input": "mirror_trabalho3.txt",
+      "runtime_json": "topologies/rules_trabalho3.json"
     }
   },
   "links": [

@@ -8,9 +8,9 @@ A nova solucao adiciona o controlador `controller_trabalho3.py`, uma interface w
 
 # 2. Topologia utilizada
 
-A topologia utilizada e a mesma do Trabalho 2, definida em `topologies/topo_trabalho2.json`. Ela possui um switch P4 `s1` conectado aos hosts `h1`, `h2` e `h3`.
+A topologia utilizada e a mesma do Trabalho 2, definida em `topologies/topo_trabalho3.json`. Ela possui um switch P4 `s1` conectado aos hosts `h1`, `h2` e `h3`.
 
-O host `h3` atua como coletor/controlador. No programa P4, a constante `CPU_PORT` aponta para a porta 3, que e a porta ligada ao coletor. A sessao de clone usada para enviar os relatorios esta configurada em `mirror_trabalho2.txt`.
+O host `h3` atua como coletor/controlador. No programa P4, a constante `CPU_PORT` aponta para a porta 3, que e a porta ligada ao coletor. A sessao de clone usada para enviar os relatorios esta configurada em `mirror_trabalho3.txt`.
 
 # 3. Recepcao das mensagens de telemetria
 
