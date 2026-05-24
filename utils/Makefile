@@ -50,10 +50,10 @@ all: run
 
 run: build
 	python3 $(CONFIGURE_SCRIPT) -p $(P4_SRC) -t $(TOPO)
-	sudo python3 $(RUN_SCRIPT) -t $(TOPO) $(run_args)
+	sudo -E $(VIRTUAL_ENV)/bin/python $(RUN_SCRIPT) -t $(TOPO) $(run_args)
 
 stop:
-	sudo mn -c
+	sudo /home/p4/src/p4dev-python-venv/bin/mn -c
 
 build: dirs $(compiled_json)
 

@@ -1,7 +1,9 @@
-BMV2_SWITCH_EXE = /home/p4/Documents/behavioral-model/targets/simple_switch_grpc/simple_switch_grpc
-TOPO = topologies/mesh/topology.json
+BMV2_SWITCH_EXE = /usr/local/bin/simple_switch_grpc
+TOPO = topologies/topo_trabalho2.json
 
 CONFIGURE_SCRIPT = configuration/configure_p4switch_json.py
-DEFAULT_P4_SRC = main_static.p4
+DEFAULT_P4_SRC = telemetria_trabalho2.p4
+P4_SRC = $(DEFAULT_P4_SRC)
+
 
 include ../utils/Makefile

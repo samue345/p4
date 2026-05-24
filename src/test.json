@@ -1,0 +1,19 @@
+{
+  "devices": [
+    {
+      "name": "h3",
+      "cmds": [
+        "python3 /home/p4/DINT/src/collector.py --iface eth0 > /home/p4/DINT/src/logs/collector.log 2>&1 &"
+      ]
+    },
+    {
+      "name": "h1",
+      "cmds": [
+        "sleep 1",
+        "ping -c 25 10.0.2.2",
+        "ping -t 20 -c 12 10.0.2.2"
+      ]
+    }
+  ],
+  "time": 20
+}
