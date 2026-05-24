@@ -183,9 +183,11 @@ class P4_Simulation:
         self.links = self.parse_links(topo['links'])
 
 
-        self.logger('Reading test file.')
-        with open(test_file, 'r') as f:
-            self.test = json.load(f)
+        self.test = None
+        if test_file:
+            self.logger('Reading test file.')
+            with open(test_file, 'r') as f:
+                self.test = json.load(f)
 
 
         # Ensure all the needed directories exist and are directories
@@ -370,7 +372,9 @@ class P4_Simulation:
             print(' for example run:  cat %s/s1-p4runtime-requests.txt' % self.log_dir)
             print('')
 
-        # CLI(self.net)
+        if self.test is None:
+            CLI(self.net)
+            return
 
         print(self.test)
 
@@ -404,7 +408,7 @@ def get_args():
                         type=str, required=False, default='./topology.json')
 
     parser.add_argument('-e', '--test', help='Path to a json test',
-                        type=str, required=False, default='./test.json')
+                        type=str, required=False, default=None)
     parser.add_argument('-l', '--log-dir', type=str, required=False, default=default_logs)
     parser.add_argument('-p', '--pcap-dir', type=str, required=False, default=default_pcaps)
     parser.add_argument('-j', '--switch_json', type=str, required=False)

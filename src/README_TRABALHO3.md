@@ -19,15 +19,19 @@ pip install -r requirements.txt
 
 ## Compilar e subir a topologia
 
-Use o mesmo fluxo do Trabalho 2:
+Use o fluxo abaixo para abrir a topologia em modo interativo:
 
 ```bash
 cd src
 make clean
-make
+make run
 ```
 
-A topologia padrao em `src/Makefile` ja aponta para `topologies/topo_trabalho2.json`.
+A topologia padrao em `src/Makefile` ja aponta para `topologies/topo_trabalho2.json`. O alvo `make run` abre o prompt `mininet>` para a demonstracao em tempo real. Para executar o teste automatico antigo baseado em `test.json`, use:
+
+```bash
+make run-test
+```
 
 ## Iniciar o controlador/interface
 

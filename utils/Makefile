@@ -52,6 +52,9 @@ run: build
 	python3 $(CONFIGURE_SCRIPT) -p $(P4_SRC) -t $(TOPO)
 	sudo -E $(VIRTUAL_ENV)/bin/python $(RUN_SCRIPT) -t $(TOPO) $(run_args)
 
+run-test: TEST_JSON ?= test.json
+run-test: run
+
 stop:
 	sudo /home/p4/src/p4dev-python-venv/bin/mn -c
 
