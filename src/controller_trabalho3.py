@@ -175,13 +175,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--raw-iface",
         default=None,
-        help="interface para capturar EtherType 0x6666 do Trabalho 2, ex.: eth0 ou h3-eth0",
     )
     parser.add_argument(
         "--history-limit",
         type=int,
         default=DEFAULT_HISTORY_LIMIT,
-        help="numero maximo de amostras mantidas por switch",
     )
     parser.add_argument("--debug", action="store_true", help="habilita logs detalhados")
     return parser.parse_args()
